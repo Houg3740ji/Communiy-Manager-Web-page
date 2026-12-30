@@ -847,7 +847,7 @@ footer{
 </style>
 <style id="portada-trabajos">
 /* ══ PORTADA NUEVA (v2): trabajos de web y redes desde la primera pantalla ══ */
-#three-canvas{transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.2,1);}
+#three-canvas{transition:opacity .7s ease;}
 body.wk-on #three-canvas{opacity:.12;}
 .wa-i{width:1.15em;height:1.15em;flex:none;}
 
@@ -862,9 +862,9 @@ body.wk-on #three-canvas{opacity:.12;}
 .fab{display:none;}
 
 /* Hero: escaparate (ventana con el vídeo de webs + móvil con Instagram en directo) */
-.h-show{position:absolute;right:clamp(64px,8vw,140px);top:calc(50% + 14px);transform:translateY(-50%);width:clamp(400px,43vw,800px);display:flex;flex-direction:column;gap:9px;z-index:20;}
+.h-show{position:absolute;right:clamp(64px,8vw,140px);top:calc(50% + 14px);transform:translateY(-50%);width:clamp(340px,33vw,640px);display:flex;flex-direction:column;gap:9px;z-index:20;}
 .h-show-l{font-family:var(--fm);font-size:.48rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--c5);}
-.h-stage{position:relative;margin-bottom:20px;--phw:clamp(118px,11.5vw,196px);}
+.h-stage{position:relative;margin-bottom:20px;--phw:clamp(100px,9.5vw,168px);}
 .bw{display:block;background:#0a110c;border:1px solid rgba(150,170,130,.3);box-shadow:0 30px 80px rgba(0,0,0,.6);text-decoration:none;overflow:hidden;cursor:none;transition:border-color .25s;}
 .bw:hover{border-color:var(--accent-a);}
 .bw-bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;background:rgba(240,236,224,.05);border-bottom:1px solid rgba(150,170,130,.18);}
@@ -873,7 +873,7 @@ body.wk-on #three-canvas{opacity:.12;}
 .bw-vid{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--c1);}
 .bw-cap{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:3px;align-items:baseline;padding:10px 14px 12px;padding-right:calc(var(--phw) + 4px);}
 .bw-i{font-family:var(--fm);font-size:.48rem;font-weight:700;letter-spacing:.18em;color:var(--accent-a);}
-.bw-n{font-family:var(--fb);font-size:clamp(1.2rem,1.9vw,2rem);line-height:1;letter-spacing:.03em;color:var(--c7);white-space:nowrap;}
+.bw-n{font-family:var(--fb);font-size:clamp(1.1rem,1.6vw,1.8rem);line-height:1;letter-spacing:.03em;color:var(--c7);white-space:nowrap;}
 .bw-t,.bw-m{grid-column:1/-1;font-family:var(--fm);font-size:.46rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .bw-t{color:var(--c4);}
 .bw-m{color:var(--accent-a);}
@@ -886,7 +886,7 @@ body.wk-on #three-canvas{opacity:.12;}
 .ph-tag{display:block;text-align:center;font-family:var(--fm);font-size:.42rem;font-weight:700;letter-spacing:.08em;color:var(--c5);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
 /* Lista de clientes en movimiento */
-.mq-wrap{display:flex;align-items:center;gap:14px;}
+.mq-wrap{display:flex;flex-direction:column;align-items:stretch;gap:7px;}
 .mq-l{font-family:var(--fm);font-size:.44rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--c3);white-space:nowrap;}
 .mq{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
 .mq-in{display:inline-flex;white-space:nowrap;animation:bkMq 40s linear infinite;}
@@ -943,10 +943,6 @@ body.wk-on #three-canvas{opacity:.12;}
 @media (min-width:901px){
   .wk-head .brutal{font-size:clamp(2rem,3.4vw,4rem);}
   #p0 .tz-right{display:none;}
-  /* en el hero la esfera se aparta y asoma por detrás del escaparate; al bajar vuelve al centro */
-  body.p0-on #three-canvas{transform:translate(19vw,-27vh) scale(.58);}
-  body.p0-on #thread-svg{opacity:0;}
-  #thread-svg{transition:opacity .4s ease;}
   /* las tarjetas entran escalonadas al llegar al panel */
   .panel.wk .wk-card,.panel.wk .rs-card{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1),border-color .2s;}
   .panel.wk.on .wk-card,.panel.wk.on .rs-card{opacity:1;transform:none;}
