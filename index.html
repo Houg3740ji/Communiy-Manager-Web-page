@@ -204,7 +204,7 @@ nav{
 }
 
 /* ── SCROLL DRIVER ── */
-.scroll-driver{height:700vh;position:relative;}
+.scroll-driver{height:780vh;position:relative;}
 .sticky{position:sticky;top:0;height:100dvh;z-index:10;overflow:hidden;}
 
 /* ── PANELS ── */
@@ -845,6 +845,157 @@ footer{
   .pnum { font-size: 2rem; }
 }
 </style>
+<style id="portada-trabajos">
+/* ══ PORTADA NUEVA (v2): trabajos de web y redes desde la primera pantalla ══ */
+#three-canvas{transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.2,1);}
+body.wk-on #three-canvas{opacity:.12;}
+.wa-i{width:1.15em;height:1.15em;flex:none;}
+
+/* CTA */
+.n-cta{background:var(--green);color:var(--c7);border-color:var(--green-a);}
+.n-cta:hover{background:var(--green-l);}
+.h-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+.h-btn{font-family:var(--fb);font-size:1.02rem;letter-spacing:.12em;color:var(--c7);background:var(--green-l);border:1px solid var(--green-a);text-decoration:none;padding:10px 16px;display:inline-flex;gap:10px;align-items:center;cursor:none;transition:background .2s,color .2s,border-color .2s,transform .2s;}
+.h-btn:hover{background:var(--green-a);transform:translateY(-1px);}
+.h-btn.ghost{background:transparent;border-color:var(--green-l);color:var(--c5);}
+.h-btn.ghost:hover{background:rgba(46,82,40,.3);color:var(--c7);}
+.fab{display:none;}
+
+/* Hero: escaparate (ventana con el vídeo de webs + móvil con Instagram en directo) */
+.h-show{position:absolute;right:clamp(64px,8vw,140px);top:calc(50% + 14px);transform:translateY(-50%);width:clamp(400px,43vw,800px);display:flex;flex-direction:column;gap:9px;z-index:20;}
+.h-show-l{font-family:var(--fm);font-size:.48rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--c5);}
+.h-stage{position:relative;margin-bottom:20px;--phw:clamp(118px,11.5vw,196px);}
+.bw{display:block;background:#0a110c;border:1px solid rgba(150,170,130,.3);box-shadow:0 30px 80px rgba(0,0,0,.6);text-decoration:none;overflow:hidden;cursor:none;transition:border-color .25s;}
+.bw:hover{border-color:var(--accent-a);}
+.bw-bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;background:rgba(240,236,224,.05);border-bottom:1px solid rgba(150,170,130,.18);}
+.bw-bar i{width:7px;height:7px;border-radius:50%;background:rgba(240,236,224,.24);}
+.bw-url{margin-left:10px;font-family:var(--fm);font-size:.5rem;letter-spacing:.06em;color:var(--c4);background:rgba(0,0,0,.4);padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bw-vid{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--c1);}
+.bw-cap{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:3px;align-items:baseline;padding:10px 14px 12px;padding-right:calc(var(--phw) + 4px);}
+.bw-i{font-family:var(--fm);font-size:.48rem;font-weight:700;letter-spacing:.18em;color:var(--accent-a);}
+.bw-n{font-family:var(--fb);font-size:clamp(1.2rem,1.9vw,2rem);line-height:1;letter-spacing:.03em;color:var(--c7);white-space:nowrap;}
+.bw-t,.bw-m{grid-column:1/-1;font-family:var(--fm);font-size:.46rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bw-t{color:var(--c4);}
+.bw-m{color:var(--accent-a);}
+.ph{position:absolute;right:-18px;bottom:-20px;width:var(--phw);background:#040704;border:1px solid rgba(240,236,224,.34);border-radius:18px;padding:7px 6px 6px;box-shadow:0 22px 60px rgba(0,0,0,.7);text-decoration:none;z-index:3;cursor:none;transition:transform .25s,border-color .25s;}
+.ph:hover{transform:translateY(-3px);border-color:var(--accent-a);}
+.ph-screen{display:block;position:relative;width:100%;height:calc(var(--s,.45) * 428px);overflow:hidden;border-radius:12px;background:var(--c1);}
+.ph-screen::before{content:"INSTAGRAM";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.42rem;font-weight:700;letter-spacing:.2em;color:var(--c3);}
+.ph-screen iframe{position:absolute;left:0;top:0;width:320px;max-width:none;height:428px;border:0;background:#fff;transform:scale(var(--s,.45));transform-origin:0 0;opacity:0;transition:opacity .7s ease;pointer-events:none;}
+.ph-screen iframe.on{opacity:1;}
+.ph-tag{display:block;text-align:center;font-family:var(--fm);font-size:.42rem;font-weight:700;letter-spacing:.08em;color:var(--c5);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* Lista de clientes en movimiento */
+.mq-wrap{display:flex;align-items:center;gap:14px;}
+.mq-l{font-family:var(--fm);font-size:.44rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--c3);white-space:nowrap;}
+.mq{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
+.mq-in{display:inline-flex;white-space:nowrap;animation:bkMq 40s linear infinite;}
+.mq-in span{font-family:var(--fb);font-size:clamp(.95rem,1.25vw,1.3rem);letter-spacing:.08em;color:var(--c5);padding:0 15px;position:relative;}
+.mq-in span::after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;margin-top:-2px;background:var(--green-a);}
+.mq-in .mq-more{color:var(--accent-a);}
+@keyframes bkMq{to{transform:translateX(-50%);}}
+
+/* Paneles de trabajos (ocupan todo el ancho; la esfera 3D queda atenuada detrás) */
+.wk-wrap{position:absolute;left:clamp(64px,8vw,140px);right:clamp(64px,8vw,140px);top:calc(52px + 4vh);bottom:7vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.4vh,26px);}
+.wk-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3.2vw,56px);align-items:end;}
+.wk-head .stamp{margin-bottom:8px;}
+.wk-head .body-txt{margin-top:0;max-width:540px;font-size:clamp(.78rem,.98vw,.92rem);}
+.wk-side{display:flex;flex-direction:column;align-items:flex-end;gap:9px;}
+.wk-plus{font-family:var(--fm);font-size:.46rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-a);}
+.wk-more{font-family:var(--fm);font-size:.55rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-a);text-decoration:none;border:1px solid var(--green-l);padding:8px 13px;white-space:nowrap;cursor:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s;}
+.wk-more:hover{background:var(--green-l);color:var(--c7);}
+.wk-more.solid{background:var(--green-l);border-color:var(--green-a);color:var(--c7);}
+.wk-more.solid:hover{background:var(--green-a);}
+.wk-deco{font-family:var(--fb);font-size:clamp(.8rem,1.05vw,1.2rem);line-height:.92;letter-spacing:.03em;color:rgba(200,195,175,.2);text-align:right;}
+
+.wk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,14px);}
+.wk-card{display:flex;flex-direction:column;background:rgba(11,18,13,.92);border:1px solid rgba(150,170,130,.16);text-decoration:none;cursor:none;}
+.wk-img{display:block;position:relative;height:clamp(84px,21vh,236px);overflow:hidden;background:var(--c1);}
+.wk-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+.wk-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .6s ease;}
+.wk-vid.on{opacity:1;}
+.wk-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 12px 2px;}
+.wk-name{font-family:var(--fb);font-size:clamp(.95rem,1.35vw,1.35rem);letter-spacing:.05em;color:var(--c6);white-space:nowrap;}
+.wk-tag{font-family:var(--fm);font-size:.44rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c3);text-align:right;}
+.wk-num{font-family:var(--fm);font-size:.46rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-a);padding:0 12px 9px;}
+.wk-cta{justify-content:center;gap:9px;padding:14px 18px;background:var(--green);border-color:var(--green-a);}
+.wk-q{font-family:var(--fb);font-size:clamp(1.6rem,2.6vw,2.9rem);line-height:.9;color:var(--c7);}
+.wk-a{font-size:clamp(.68rem,.82vw,.8rem);font-weight:500;line-height:1.5;color:rgba(240,237,225,.9);}
+.wk-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--fb);font-size:1rem;letter-spacing:.12em;color:var(--c0);background:var(--c7);padding:7px 12px;}
+
+/* Redes: cada tarjeta es el perfil real, servido por Instagram */
+.rs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px);}
+.rs-card{display:flex;flex-direction:column;background:rgba(11,18,13,.92);border:1px solid rgba(150,170,130,.16);border-top:3px solid var(--green-l);}
+.rs-emb{position:relative;height:clamp(140px,31vh,360px);overflow:hidden;background:var(--c1);}
+.rs-emb::before{content:"INSTAGRAM";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.46rem;font-weight:700;letter-spacing:.22em;color:var(--c3);}
+.rs-emb iframe{position:absolute;left:0;top:0;width:400px;max-width:none;height:560px;border:0;background:#fff;transform:scale(var(--s,.65));transform-origin:0 0;opacity:0;transition:opacity .7s ease;}
+.rs-emb.ok iframe{opacity:1;}
+.rs-info{display:flex;flex-direction:column;padding:10px 12px 12px;}
+.rs-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.rs-ig{font-family:var(--fm);font-size:.44rem;font-weight:700;letter-spacing:.16em;color:var(--accent-a);white-space:nowrap;text-decoration:none;cursor:none;}
+.rs-card .cli-name{font-size:clamp(.95rem,1.3vw,1.35rem);margin-top:6px;text-decoration:none;cursor:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rs-row{display:flex;align-items:baseline;gap:8px;margin-top:2px;}
+.rs-num{font-family:var(--fb);font-size:clamp(1.5rem,2.5vw,2.8rem);line-height:1;color:var(--c7);font-variant-numeric:tabular-nums;}
+.rs-lbl{font-family:var(--fm);font-size:.44rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-a);}
+.rs-desc{font-size:clamp(.66rem,.78vw,.78rem);font-weight:500;line-height:1.45;color:var(--c4);margin-top:5px;}
+
+
+@media (min-width:901px){
+  .wk-head .brutal{font-size:clamp(2rem,3.4vw,4rem);}
+  #p0 .tz-right{display:none;}
+  /* en el hero la esfera se aparta y asoma por detrás del escaparate; al bajar vuelve al centro */
+  body.p0-on #three-canvas{transform:translate(19vw,-27vh) scale(.58);}
+  body.p0-on #thread-svg{opacity:0;}
+  #thread-svg{transition:opacity .4s ease;}
+  /* las tarjetas entran escalonadas al llegar al panel */
+  .panel.wk .wk-card,.panel.wk .rs-card{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1),border-color .2s;}
+  .panel.wk.on .wk-card,.panel.wk.on .rs-card{opacity:1;transform:none;}
+  .panel.wk.on .wk-card:nth-child(1),.panel.wk.on .rs-card:nth-child(1){transition-delay:.10s;}
+  .panel.wk.on .wk-card:nth-child(2),.panel.wk.on .rs-card:nth-child(2){transition-delay:.18s;}
+  .panel.wk.on .wk-card:nth-child(3),.panel.wk.on .rs-card:nth-child(3){transition-delay:.26s;}
+  .panel.wk.on .wk-card:nth-child(4),.panel.wk.on .rs-card:nth-child(4){transition-delay:.34s;}
+  .panel.wk.on .wk-card:nth-child(5){transition-delay:.42s;}
+  .panel.wk.on .wk-card:nth-child(6){transition-delay:.50s;}
+  .panel.wk.on .wk-card:hover,.panel.wk.on .rs-card:hover{border-color:var(--accent-a);transform:translateY(-3px);transition-delay:0s;}
+}
+@media (max-width:900px){
+  .h-cta{justify-content:center;margin-top:20px;}
+  .h-btn,.wk-card,.rs-ig,.wk-more,.bw,.ph,.rs-card .cli-name{cursor:auto;}
+  .h-show{position:relative;right:auto;top:auto;transform:none;width:100%;gap:10px;align-items:stretch;}
+  .h-show-l{font-size:.5rem;}
+  .h-stage{--phw:112px;margin-bottom:22px;}
+  .ph{right:-4px;bottom:-18px;border-radius:15px;}
+  .bw-cap{text-align:left;}
+  .mq-wrap{flex-direction:column;gap:8px;}
+  .mq{width:100%;}
+  .wk-wrap{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;gap:20px;}
+  .wk-head{grid-template-columns:1fr;justify-items:center;text-align:center;gap:12px;}
+  .wk-head .body-txt{max-width:100%;}
+  .wk-side{align-items:center;}
+  .wk-deco{display:none;}
+  /* webs y redes: carrusel que se desliza con el dedo */
+  .wk-grid,.rs-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .wk-grid::-webkit-scrollbar,.rs-grid::-webkit-scrollbar{display:none;}
+  .wk-grid .wk-card{flex:0 0 82%;scroll-snap-align:center;text-align:left;}
+  .rs-grid .rs-card{flex:0 0 78%;scroll-snap-align:center;text-align:left;}
+  .wk-img{height:auto;aspect-ratio:1200/555;}
+  .wk-name{font-size:1.25rem;}
+  .wk-tag,.wk-num,.rs-ig,.rs-lbl,.wk-plus{font-size:.5rem;}
+  .wk-cta{text-align:center;align-items:center;}
+  .wk-go{align-self:center;}
+  .rs-emb{height:300px;}
+  .rs-num{font-size:2.2rem;}
+  .rs-card .cli-name{font-size:1.2rem;}
+  .rs-desc{font-size:.76rem;}
+  /* CTA fijo abajo en el móvil */
+  .fab{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:900;justify-content:center;align-items:center;gap:10px;background:var(--green-l);color:var(--c7);font-family:var(--fb);font-size:1.08rem;letter-spacing:.12em;text-decoration:none;padding:13px 16px;border:1px solid var(--accent-a);box-shadow:0 12px 34px rgba(0,0,0,.65);transform:translateY(150%);transition:transform .35s ease;}
+  .fab.show{transform:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .mq-in{animation:none;}
+  .panel.wk .wk-card,.panel.wk .rs-card{opacity:1;transform:none;transition:none;}
+}
+</style>
 <template id="__bundler_thumbnail" data-bg-color="#0a0f0a">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
     <!-- Dark green background -->
@@ -903,6 +1054,7 @@ footer{
     <a href="/sobre-mi/" class="n-blog" title="Sobre Hugo Jiménez — BrandKosmos" data-i18n="nav-about">SOBRE MÍ</a>
     <a href="/executive-linkedin/" class="n-blog" title="LinkedIn Executive Management — Personal branding for CEOs">LINKEDIN</a>
     <a href="/luxury-brands/" class="n-blog" title="Social Media for Luxury Brands">LUXURY</a>
+    <a href="/casos/" class="n-blog" title="Trabajos seleccionados — webs para negocios" data-i18n="nav-work">TRABAJOS</a>
     <a href="/webs/" class="n-blog" title="Página web + posicionamiento en Google para negocios">WEBS</a>
     <a href="/blog/" class="n-blog" title="Blog — Estrategia de contenido y social media">BLOG</a>
     <a href="/contacto/" class="n-cta" title="Contactar con BrandKosmos" data-i18n="nav-cta">HABLEMOS</a>
@@ -919,6 +1071,7 @@ footer{
   <a href="/sobre-mi/" onclick="closeMob()" data-i18n="nav-about">SOBRE MÍ</a>
   <a href="/executive-linkedin/" onclick="closeMob()">LINKEDIN</a>
   <a href="/luxury-brands/" onclick="closeMob()">LUXURY</a>
+  <a href="/casos/" onclick="closeMob()" data-i18n="nav-work">TRABAJOS</a>
   <a href="/webs/" onclick="closeMob()">WEBS</a>
   <a href="/blog/" onclick="closeMob()">BLOG</a>
   <a href="/contacto/" class="mob-cta" onclick="closeMob()" data-i18n="nav-cta">HABLEMOS</a>
@@ -933,13 +1086,13 @@ footer{
     <div class="corner c-tl"><span id="secLbl">01 — INTRO</span><br><span style="color:var(--c3)">HJ / CM</span></div>
     <div class="corner c-tr" data-i18n="c-tr">ESPAÑA / EUROPA<br><span style="color:var(--c3)">SOCIAL MEDIA DIRECTOR</span></div>
     <div class="corner c-bl">© 2026</div>
-    <div class="corner c-br" id="secCnt">01 / 09</div>
+    <div class="corner c-br" id="secCnt">01 / 10</div>
 
     <!-- dots -->
     <div class="dots" id="dots">
       <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
       <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
     </div>
 
     <!-- ══ P0: HERO ══ -->
@@ -949,6 +1102,10 @@ footer{
         <h1 class="brutal" data-i18n="h-h">TU<br>MARCA<br>MERECE<br>MÁS.</h1>
         <span class="body-txt" data-i18n="h-b">No solo contenido — presencia estratégica de marca. Construyo sistemas de social media que posicionan marcas de lujo y B2B donde su audiencia de alto valor realmente presta atención.</span>
         <span class="mono-txt" data-i18n="h-sub">— BrandKosmos. Social media premium<br>para marcas que saben lo que quieren.</span>
+        <div class="h-cta">
+          <a href="https://wa.me/34623171921?text=Hola%20Hugo%2C%20he%20visto%20tu%20web%20y%20quiero%20hablar%20de%20mi%20negocio" class="h-btn" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 8.4c.2 3.200 2.300 5.800 5.500 6.800l1.500-1.700-1.900-1.200-1 .9c-1-.5-1.800-1.400-2.300-2.400l.9-1-1.200-1.900Z" fill="currentColor"/></svg><span data-i18n="cta-wa">HABLEMOS POR WHATSAPP</span><span>→</span></a>
+          <a href="/casos/" class="h-btn ghost" data-goto="1"><span data-i18n="h-c1">VER TRABAJOS</span><span>↓</span></a>
+        </div>
       </div>
       <div class="tz-right">
         <span class="ghost-num">01</span>
@@ -956,101 +1113,144 @@ footer{
         <span style="font-family:var(--fb);font-size:clamp(2.4rem,4.5vw,5rem);color:var(--c5);display:block;line-height:0.88;margin-top:3px;">8<br>SEC.</span>
         <span data-i18n="p0-hook" style="font-family:var(--fm);font-size:0.33rem;letter-spacing:0.18em;color:var(--c3);display:block;margin-top:16px;">ENGANCHA EN 3.</span>
       </div>
+      <div class="h-show">
+        <span class="h-show-l" data-i18n="h-st">// trabajos · webs y redes</span>
+        <div class="h-stage">
+          <a class="bw" href="/casos/" data-goto="1" aria-label="Ver las webs">
+            <span class="bw-bar"><i></i><i></i><i></i><span class="bw-url" id="bwUrl">lupu.agency</span></span>
+            <video class="bw-vid" id="heroVid" autoplay muted loop playsinline preload="metadata" poster="/casos/trabajos-poster.webp" width="960" height="540">
+              <source src="/casos/trabajos.mp4" type="video/mp4">
+            </video>
+            <span class="bw-cap"><span class="bw-i" id="bwI">01 / 05</span><span class="bw-n" id="bwN">LUPU AGENCY</span><span class="bw-t" id="bwT">FOTOGRAFÍA Y VÍDEO · MADRID</span><span class="bw-m" id="bwM">138 PÁGINAS · ES / EN</span></span>
+          </a>
+          <a class="ph" href="#p4" data-goto="2" aria-label="Ver las redes">
+            <span class="ph-screen" id="heroIg"></span>
+            <span class="ph-tag" id="heroIgTag">@XPECADO.OFICIAL</span>
+          </a>
+        </div>
+        <div class="mq-wrap">
+          <span class="mq-l" data-i18n="mq-l">ALGUNOS DE LOS NEGOCIOS Y MARCAS</span>
+          <div class="mq"><div class="mq-in"><span>LUPU AGENCY</span><span>MUDANZA COLMENAR</span><span>CIMA PROYECTOS</span><span>TERRA TARANTA</span><span>MARTA GRAZIA</span><span>ESTHE PIL</span><span>BEST CEO AWARDS</span><span>XPECADO</span><span>CORA GELATO</span><span>ESTÉTICA BURGOS</span><span class="mq-more" data-i18n="mq-more">Y MÁS</span><span>LUPU AGENCY</span><span>MUDANZA COLMENAR</span><span>CIMA PROYECTOS</span><span>TERRA TARANTA</span><span>MARTA GRAZIA</span><span>ESTHE PIL</span><span>BEST CEO AWARDS</span><span>XPECADO</span><span>CORA GELATO</span><span>ESTÉTICA BURGOS</span><span class="mq-more" data-i18n="mq-more">Y MÁS</span></div></div>
+        </div>
+      </div>
       <div class="scroll-hint">
         <span data-i18n="scroll">BAJAR</span>
         <div class="sh-bar"></div>
       </div>
     </div>
 
-    <!-- ══ P1: ABOUT ══ -->
-    <div class="panel" id="p1" role="region" aria-label="Sobre BrandKosmos" data-screen-label="02 About">
-      <picture>
-        <source srcset="hugo.webp" type="image/webp"/>
-        <img src="/hugo.webp" class="hugo-photo p1-photo" alt="Hugo Jiménez — Social Media Director, BrandKosmos" fetchpriority="high" decoding="async" width="600" height="800">
-      </picture>
-      <div class="tz-left">
-        <span class="stamp" data-i18n="a-stamp">// sobre mí</span>
-        <h2 class="brutal" data-i18n="a-h">PERSONAS<br>ANTES QUE<br>MÉTRICAS.</h2>
-        <span class="body-txt" data-i18n="a-b">Estratega de social media especializado en marcas de lujo, eventos de alto perfil y empresas B2B que exigen resultados reales. Sin métricas vacías — autoridad de marca real, audiencias de alto valor y contenido que convierte. Con base en España. Clientes en Europa y a nivel global.</span>
-        <div class="rule"></div>
-        <span class="mono-txt" style="color:var(--c5);">IG · TK · LI · X · YT · FB · THREADS</span>
-      </div>
-      <div class="tz-right">
-        <span class="ghost-num">02</span>
-        <span class="stamp" style="margin-top:12px;" data-i18n="a-ql">// filosofía</span>
-        <span class="brutal xs" data-i18n="a-q">"NO SOLO<br>PUBLIQUES.<br>POSICIÓNATE."</span>
-      </div>
-    </div>
-
-    <!-- ══ P2: SERVICES ══ -->
-    <div class="panel" id="p2" role="region" aria-label="Servicios de Community Management" data-screen-label="03 Services">
-      <div class="tz-left">
-        <span class="stamp" data-i18n="s-stamp">// lo que hago</span>
-        <h2 class="brutal" data-i18n="s-h">SERVICIO<br>COMPLETO.<br>SIN HUECOS.</h2>
-        <span class="body-txt" data-i18n="s-b">Desde estrategia hasta ejecución, shooting hasta campañas de pago — cada capa de tu presencia social, gestionada.</span>
-        <div class="svc">
-          <div class="svc-row" onclick="openSvc(0)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv1">ESTRATEGIA DE CONTENIDO</span><span class="svc-n">—01</span></div>
-          <div class="svc-row" onclick="openSvc(1)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv2">PRODUCCIÓN Y EDICIÓN DE VÍDEO</span><span class="svc-n">—02</span></div>
-          <div class="svc-row" onclick="openSvc(2)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv3">CAMPAÑAS PAID SOCIAL</span><span class="svc-n">—03</span></div>
-          <div class="svc-row" onclick="openSvc(3)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv4">GESTIÓN DE COMUNIDAD</span><span class="svc-n">—04</span></div>
-          <div class="svc-row" onclick="openSvc(4)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv5">SHOOTING DE MARCA</span><span class="svc-n">—05</span></div>
-          <div class="svc-row" onclick="openSvc(5)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv6">ANALÍTICA E INFORMES</span><span class="svc-n">—06</span></div>
+    <!-- ══ PW: WEBS (nuevo) ══ -->
+    <div class="panel wk" id="pw" role="region" aria-label="Trabajos seleccionados — webs" data-screen-label="02 Webs">
+      <div class="wk-wrap">
+        <div class="wk-head">
+          <div>
+            <span class="stamp" data-i18n="w-stamp">// trabajos seleccionados · webs</span>
+            <h2 class="brutal" data-i18n="w-h">WEBS<br>EN MARCHA.</h2>
+          </div>
+          <span class="body-txt" data-i18n="w-b">Algunos ejemplos de webs que he hecho o que llevo, para negocios que no se parecen en nada entre sí. Entra, mira cómo cargan en el móvil y búscalas en Google.</span>
+          <div class="wk-side">
+            <span class="wk-plus" data-i18n="w-plus">+ MÁS EN CURSO</span>
+            <a class="wk-more" href="/casos/" data-i18n="w-more">VER TODOS LOS TRABAJOS →</a>
+          </div>
         </div>
-      </div>
-      <div class="tz-right">
-        <span class="ghost-num">03</span>
-      </div>
-    </div>
-
-    <!-- ══ P3: PROCESS ══ -->
-    <div class="panel" id="p3" role="region" aria-label="Proceso de trabajo" data-screen-label="04 Process">
-      <div class="tz-left" style="pointer-events:none;">
-        <div style="margin-bottom:20px;">
-          <span data-i18n="p3-loop" style="font-family:var(--fm);font-size:0.35rem;letter-spacing:0.24em;color:rgba(140,180,110,0.42);display:block;margin-bottom:9px;">// el ciclo</span>
-          <span data-i18n="p3-cycle" style="font-family:var(--fb);font-size:clamp(0.95rem,1.5vw,1.75rem);color:rgba(200,195,175,0.3);display:block;line-height:1.65;letter-spacing:0.05em;">AUDITORÍA<br><span style="color:rgba(80,140,60,0.45);font-size:0.75em;">↓</span><br>ESTRATEGIA<br><span style="color:rgba(80,140,60,0.45);font-size:0.75em;">↓</span><br>EJECUCIÓN<br><span style="color:rgba(80,140,60,0.45);font-size:0.75em;">↓</span><br>ESCALAR</span>
-        </div>
-        <span class="ghost-num">04</span>
-      </div>
-      <div class="tz-r">
-        <span class="stamp" data-i18n="pr-stamp">// el proceso</span>
-        <h2 class="brutal" data-i18n="pr-h">SISTEMA.<br>NO<br>SUERTE.</h2>
-        <span class="body-txt" data-i18n="pr-b">Cada presencia social exitosa se construye sobre un sistema repetible y basado en datos. Este es el mío.</span>
-        <div class="proc-grid">
-          <div class="proc-cell hl"><span class="pnum">01</span><span class="ptitle" data-i18n="p1t">AUDITORÍA</span><span class="pdesc" data-i18n="p1d">Análisis de marca, audiencia y competidores. Encontrar la oportunidad real.</span></div>
-          <div class="proc-cell"><span class="pnum">02</span><span class="ptitle" data-i18n="p2t">ESTRATEGIA</span><span class="pdesc" data-i18n="p2d">Hoja de ruta de contenido, mix de plataformas, tono de voz. Documentado.</span></div>
-          <div class="proc-cell"><span class="pnum">03</span><span class="ptitle" data-i18n="p3t">EJECUCIÓN</span><span class="pdesc" data-i18n="p3d">Creación, programación, DMs, engagement. De principio a fin.</span></div>
-          <div class="proc-cell hl"><span class="pnum">04</span><span class="ptitle" data-i18n="p4t">OPTIMIZAR</span><span class="pdesc" data-i18n="p4d">Revisiones mensuales con datos. Eliminar lo que no funciona. Escalar lo que sí.</span></div>
+        <div class="wk-grid">
+          <a class="wk-card" href="https://lupu.agency/" target="_blank" rel="noopener">
+            <span class="wk-img"><img src="/casos/img/lupu-agency.webp" alt="Web de Lupu Agency" width="1200" height="555" loading="lazy" decoding="async"><video class="wk-vid" muted loop playsinline preload="none" aria-hidden="true"><source data-src="/casos/vid/lupu-agency.mp4" type="video/mp4"></video></span>
+            <span class="wk-meta"><span class="wk-name">LUPU AGENCY</span><span class="wk-tag" data-i18n="w-t1">FOTOGRAFÍA Y VÍDEO · MADRID</span></span>
+            <span class="wk-num" data-i18n="w-n1">138 PÁGINAS · ES / EN</span>
+          </a>
+          <a class="wk-card" href="https://www.mudanzacolmenar.es/" target="_blank" rel="noopener">
+            <span class="wk-img"><img src="/casos/img/mudanza-colmenar.webp" alt="Web de Mudanza Colmenar" width="1200" height="555" loading="lazy" decoding="async"><video class="wk-vid" muted loop playsinline preload="none" aria-hidden="true"><source data-src="/casos/vid/mudanza-colmenar.mp4" type="video/mp4"></video></span>
+            <span class="wk-meta"><span class="wk-name">MUDANZA COLMENAR</span><span class="wk-tag" data-i18n="w-t2">MUDANZAS · COLMENAR VIEJO</span></span>
+            <span class="wk-num" data-i18n="w-n2">25 PÁGINAS · BLOG SEMANAL</span>
+          </a>
+          <a class="wk-card" href="https://cimaproyectosysoluciones.com/" target="_blank" rel="noopener">
+            <span class="wk-img"><img src="/casos/img/cima-reformas.webp" alt="Web de Cima Proyectos y Soluciones" width="1200" height="555" loading="lazy" decoding="async"><video class="wk-vid" muted loop playsinline preload="none" aria-hidden="true"><source data-src="/casos/vid/cima-reformas.mp4" type="video/mp4"></video></span>
+            <span class="wk-meta"><span class="wk-name">CIMA PROYECTOS</span><span class="wk-tag" data-i18n="w-t3">REFORMAS DE BAÑO · GRIÑÓN</span></span>
+            <span class="wk-num" data-i18n="w-n3">22 PÁGINAS · SEO LOCAL</span>
+          </a>
+          <a class="wk-card" href="https://terrataranta.com/" target="_blank" rel="noopener">
+            <span class="wk-img"><img src="/casos/img/terra-taranta.webp" alt="Web de Terra Taranta" width="1200" height="555" loading="lazy" decoding="async"><video class="wk-vid" muted loop playsinline preload="none" aria-hidden="true"><source data-src="/casos/vid/terra-taranta.mp4" type="video/mp4"></video></span>
+            <span class="wk-meta"><span class="wk-name">TERRA TARANTA</span><span class="wk-tag" data-i18n="w-t4">MÚSICA Y DANZA · MADRID</span></span>
+            <span class="wk-num" data-i18n="w-n4">27 PÁGINAS · AGENDA Y RESERVAS</span>
+          </a>
+          <a class="wk-card" href="https://martagrazia.com/" target="_blank" rel="noopener">
+            <span class="wk-img"><img src="/casos/img/marta-grazia.webp" alt="Web de Marta Grazia" width="1200" height="555" loading="lazy" decoding="async"><video class="wk-vid" muted loop playsinline preload="none" aria-hidden="true"><source data-src="/casos/vid/marta-grazia.mp4" type="video/mp4"></video></span>
+            <span class="wk-meta"><span class="wk-name">MARTA GRAZIA</span><span class="wk-tag" data-i18n="w-t5">CLÍNICA ESTÉTICA · MADRID</span></span>
+            <span class="wk-num" data-i18n="w-n5">31 PÁGINAS · WEB, REDES Y ANUNCIOS</span>
+          </a>
+          <a class="wk-card wk-cta" href="https://wa.me/34623171921?text=Hola%20Hugo%2C%20he%20visto%20tus%20trabajos%20y%20quiero%20una%20web%20para%20mi%20negocio" target="_blank" rel="noopener">
+            <span class="wk-q" data-i18n="w-q">¿Y LA<br>TUYA?</span>
+            <span class="wk-a" data-i18n="w-a">Escríbeme por WhatsApp y en 24 horas te enseño una demo, gratis y sin compromiso.</span>
+            <span class="wk-go"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 8.4c.2 3.200 2.300 5.800 5.500 6.800l1.500-1.700-1.900-1.200-1 .9c-1-.5-1.800-1.400-2.300-2.400l.9-1-1.200-1.900Z" fill="currentColor"/></svg><span data-i18n="w-go">PIDE TU DEMO →</span></span>
+          </a>
         </div>
       </div>
     </div>
 
-    <!-- ══ P4: CLIENTS ══ -->
-    <div class="panel" id="p4" role="region" aria-label="Clientes y marcas" data-screen-label="05 Clients">
-      <div class="tz-left">
-        <span class="stamp" data-i18n="cl-stamp">// clientes y marcas</span>
-        <h2 class="brutal" data-i18n="cl-h">MARCAS<br>QUE SE<br>JUGARON.</h2>
-        <span class="body-txt" data-i18n="cl-b">Marcas que confiaron en el proceso y vieron los resultados. De eventos de lujo a liderazgo B2B — estrategia real, crecimiento medible.</span>
-        <div class="cli-list">
-          <div class="cli-row"><a href="https://www.instagram.com/xpecado.oficial/" target="_blank" rel="noopener" class="cli-name" style="text-decoration:none;cursor:none;transition:color .2s;">@XPECADO.OFICIAL</a><span class="cli-tag" data-i18n="cl-t1">GASTRONOMÍA</span></div>
-          <div class="cli-row"><a href="https://www.instagram.com/cora.gelato/" target="_blank" rel="noopener" class="cli-name" style="text-decoration:none;cursor:none;transition:color .2s;">@CORA.GELATO</a><span class="cli-tag" data-i18n="cl-t2">HELADERÍA</span></div>
-          <div class="cli-row"><a href="https://www.instagram.com/esteticaburgos_/" target="_blank" rel="noopener" class="cli-name" style="text-decoration:none;cursor:none;transition:color .2s;">@ESTÉTICA</a><span class="cli-tag" data-i18n="cl-t3">ESTÉTICA</span></div>
-          <div class="cli-row"><a href="https://www.instagram.com/bestceoawards/" target="_blank" rel="noopener" class="cli-name" style="text-decoration:none;cursor:none;transition:color .2s;">@BESTCEOAWARDS</a><span class="cli-tag" data-i18n="cl-t4">EVENTOS DE LUJO</span></div>
+    <!-- ══ P4: CLIENTS / REDES ══ -->
+    <div class="panel wk" id="p4" role="region" aria-label="Clientes y marcas — redes sociales" data-screen-label="03 Clients">
+      <div class="wk-wrap">
+        <div class="wk-head">
+          <div>
+            <span class="stamp" data-i18n="cl-stamp">// clientes y marcas</span>
+            <h2 class="brutal" data-i18n="cl-h">MARCAS<br>QUE SE<br>JUGARON.</h2>
+          </div>
+          <span class="body-txt" data-i18n="cl-b">Marcas que confiaron en el proceso y vieron los resultados. De eventos de lujo a liderazgo B2B — estrategia real, crecimiento medible.</span>
+          <div class="wk-side">
+            <span class="wk-deco" data-i18n="p4-deco">MARCAS<br>REALES.<br>PERSONAS<br>REALES.</span>
+            <a class="wk-more solid" href="https://wa.me/34623171921?text=Hola%20Hugo%2C%20he%20visto%20tus%20trabajos%20y%20quiero%20que%20lleves%20las%20redes%20de%20mi%20marca" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 8.4c.2 3.200 2.300 5.800 5.500 6.800l1.500-1.700-1.900-1.200-1 .9c-1-.5-1.800-1.400-2.300-2.400l.9-1-1.200-1.900Z" fill="currentColor"/></svg><span data-i18n="rs-cta">QUIERO ESTO PARA MI MARCA →</span></a>
+          </div>
         </div>
-      </div>
-      <div class="tz-right">
-        <span class="ghost-num">05</span>
-        <span data-i18n="p4-deco" style="font-family:var(--fb);font-size:clamp(1.8rem,3.2vw,3.8rem);color:rgba(200,195,175,0.13);display:block;line-height:0.9;margin-top:42px;letter-spacing:0.02em;">MARCAS<br>REALES.<br>PERSONAS<br>REALES.</span>
+        <div class="rs-grid">
+          <div class="rs-card">
+            <div class="rs-emb" data-ig="xpecado.oficial"></div>
+            <div class="rs-info">
+              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t1">GASTRONOMÍA</span><a class="rs-ig" href="https://www.instagram.com/xpecado.oficial/" target="_blank" rel="noopener">INSTAGRAM ↗</a></span>
+              <a href="https://www.instagram.com/xpecado.oficial/" target="_blank" rel="noopener" class="cli-name">@XPECADO.OFICIAL</a>
+              <span class="rs-row"><span class="rs-num" data-to="42.3" data-fmt="mil">42,3 MIL</span><span class="rs-lbl" data-i18n="rs-f">SEGUIDORES</span></span>
+              <span class="rs-desc" data-i18n="rs-d1">Hamburguesería en 7 ciudades. 2.ª mejor burger en The Champions Burger Jaén 2026.</span>
+            </div>
+          </div>
+          <div class="rs-card">
+            <div class="rs-emb" data-ig="cora.gelato"></div>
+            <div class="rs-info">
+              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t2">HELADERÍA</span><a class="rs-ig" href="https://www.instagram.com/cora.gelato/" target="_blank" rel="noopener">INSTAGRAM ↗</a></span>
+              <a href="https://www.instagram.com/cora.gelato/" target="_blank" rel="noopener" class="cli-name">@CORA.GELATO</a>
+              <span class="rs-row"><span class="rs-num" data-to="14.9" data-fmt="mil">14,9 MIL</span><span class="rs-lbl" data-i18n="rs-f">SEGUIDORES</span></span>
+              <span class="rs-desc" data-i18n="rs-d2">Gelato, café de especialidad y brunch.</span>
+            </div>
+          </div>
+          <div class="rs-card">
+            <div class="rs-emb" data-ig="esteticaburgos_"></div>
+            <div class="rs-info">
+              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t3">ESTÉTICA</span><a class="rs-ig" href="https://www.instagram.com/esteticaburgos_/" target="_blank" rel="noopener">INSTAGRAM ↗</a></span>
+              <a href="https://www.instagram.com/esteticaburgos_/" target="_blank" rel="noopener" class="cli-name">@ESTETICABURGOS_</a>
+              <span class="rs-row"><span class="rs-num" data-to="11.1" data-fmt="mil">11,1 MIL</span><span class="rs-lbl" data-i18n="rs-f">SEGUIDORES</span></span>
+              <span class="rs-desc" data-i18n="rs-d3">Centro de estética en Madrid, especialistas en acné.</span>
+            </div>
+          </div>
+          <div class="rs-card">
+            <div class="rs-emb" data-ig="bestceoawards"></div>
+            <div class="rs-info">
+              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t4">EVENTOS DE LUJO</span><a class="rs-ig" href="https://www.instagram.com/bestceoawards/" target="_blank" rel="noopener">INSTAGRAM ↗</a></span>
+              <a href="https://www.instagram.com/bestceoawards/" target="_blank" rel="noopener" class="cli-name">@BESTCEOAWARDS</a>
+              <span class="rs-row"><span class="rs-num" data-to="3742" data-fmt="int">3.742</span><span class="rs-lbl" data-i18n="rs-f">SEGUIDORES</span></span>
+              <span class="rs-desc" data-i18n="rs-d4">Best CEO Awards Gala. The Elite Gala.</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- ══ P5: RESULTS / STATS ══ -->
-    <div class="panel" id="p5" role="region" aria-label="Resultados y métricas" data-screen-label="06 Results">
+    <div class="panel" id="p5" role="region" aria-label="Resultados y métricas" data-screen-label="04 Results">
       <div class="tz-left" style="pointer-events:none;">
         <div style="margin-bottom:16px;">
           <span data-i18n="p5-growth" style="font-family:var(--fm);font-size:0.34rem;letter-spacing:0.24em;color:rgba(140,180,110,0.42);display:block;margin-bottom:5px;">// crecimiento de alcance medio</span>
           <span class="stat-pulse" style="font-family:var(--fb);font-size:clamp(3rem,5.5vw,6.5rem);color:var(--c6);display:block;line-height:0.88;">+340%</span>
         </div>
-        <span class="ghost-num">06</span>
+        <span class="ghost-num">04</span>
       </div>
       <div class="tz-r">
         <span class="stamp" data-i18n="r-stamp">// resultados</span>
@@ -1065,8 +1265,70 @@ footer{
       </div>
     </div>
 
+    <!-- ══ P1: ABOUT ══ -->
+    <div class="panel" id="p1" role="region" aria-label="Sobre BrandKosmos" data-screen-label="05 About">
+      <picture>
+        <source srcset="hugo.webp" type="image/webp"/>
+        <img src="/hugo.webp" class="hugo-photo p1-photo" alt="Hugo Jiménez — Social Media Director, BrandKosmos" fetchpriority="high" decoding="async" width="600" height="800">
+      </picture>
+      <div class="tz-left">
+        <span class="stamp" data-i18n="a-stamp">// sobre mí</span>
+        <h2 class="brutal" data-i18n="a-h">PERSONAS<br>ANTES QUE<br>MÉTRICAS.</h2>
+        <span class="body-txt" data-i18n="a-b">Estratega de social media especializado en marcas de lujo, eventos de alto perfil y empresas B2B que exigen resultados reales. Sin métricas vacías — autoridad de marca real, audiencias de alto valor y contenido que convierte. Con base en España. Clientes en Europa y a nivel global.</span>
+        <div class="rule"></div>
+        <span class="mono-txt" style="color:var(--c5);">IG · TK · LI · X · YT · FB · THREADS</span>
+      </div>
+      <div class="tz-right">
+        <span class="ghost-num">05</span>
+        <span class="stamp" style="margin-top:12px;" data-i18n="a-ql">// filosofía</span>
+        <span class="brutal xs" data-i18n="a-q">"NO SOLO<br>PUBLIQUES.<br>POSICIÓNATE."</span>
+      </div>
+    </div>
+
+    <!-- ══ P2: SERVICES ══ -->
+    <div class="panel" id="p2" role="region" aria-label="Servicios de Community Management" data-screen-label="06 Services">
+      <div class="tz-left">
+        <span class="stamp" data-i18n="s-stamp">// lo que hago</span>
+        <h2 class="brutal" data-i18n="s-h">SERVICIO<br>COMPLETO.<br>SIN HUECOS.</h2>
+        <span class="body-txt" data-i18n="s-b">Desde estrategia hasta ejecución, shooting hasta campañas de pago — cada capa de tu presencia social, gestionada.</span>
+        <div class="svc">
+          <div class="svc-row" onclick="openSvc(0)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv1">ESTRATEGIA DE CONTENIDO</span><span class="svc-n">—01</span></div>
+          <div class="svc-row" onclick="openSvc(1)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv2">PRODUCCIÓN Y EDICIÓN DE VÍDEO</span><span class="svc-n">—02</span></div>
+          <div class="svc-row" onclick="openSvc(2)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv3">CAMPAÑAS PAID SOCIAL</span><span class="svc-n">—03</span></div>
+          <div class="svc-row" onclick="openSvc(3)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv4">GESTIÓN DE COMUNIDAD</span><span class="svc-n">—04</span></div>
+          <div class="svc-row" onclick="openSvc(4)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv5">SHOOTING DE MARCA</span><span class="svc-n">—05</span></div>
+          <div class="svc-row" onclick="openSvc(5)" role="button" tabindex="0"><span class="svc-name" data-i18n="sv6">ANALÍTICA E INFORMES</span><span class="svc-n">—06</span></div>
+        </div>
+      </div>
+      <div class="tz-right">
+        <span class="ghost-num">06</span>
+      </div>
+    </div>
+
+    <!-- ══ P3: PROCESS ══ -->
+    <div class="panel" id="p3" role="region" aria-label="Proceso de trabajo" data-screen-label="07 Process">
+      <div class="tz-left" style="pointer-events:none;">
+        <div style="margin-bottom:20px;">
+          <span data-i18n="p3-loop" style="font-family:var(--fm);font-size:0.35rem;letter-spacing:0.24em;color:rgba(140,180,110,0.42);display:block;margin-bottom:9px;">// el ciclo</span>
+          <span data-i18n="p3-cycle" style="font-family:var(--fb);font-size:clamp(0.95rem,1.5vw,1.75rem);color:rgba(200,195,175,0.3);display:block;line-height:1.65;letter-spacing:0.05em;">AUDITORÍA<br><span style="color:rgba(80,140,60,0.45);font-size:0.75em;">↓</span><br>ESTRATEGIA<br><span style="color:rgba(80,140,60,0.45);font-size:0.75em;">↓</span><br>EJECUCIÓN<br><span style="color:rgba(80,140,60,0.45);font-size:0.75em;">↓</span><br>ESCALAR</span>
+        </div>
+        <span class="ghost-num">07</span>
+      </div>
+      <div class="tz-r">
+        <span class="stamp" data-i18n="pr-stamp">// el proceso</span>
+        <h2 class="brutal" data-i18n="pr-h">SISTEMA.<br>NO<br>SUERTE.</h2>
+        <span class="body-txt" data-i18n="pr-b">Cada presencia social exitosa se construye sobre un sistema repetible y basado en datos. Este es el mío.</span>
+        <div class="proc-grid">
+          <div class="proc-cell hl"><span class="pnum">01</span><span class="ptitle" data-i18n="p1t">AUDITORÍA</span><span class="pdesc" data-i18n="p1d">Análisis de marca, audiencia y competidores. Encontrar la oportunidad real.</span></div>
+          <div class="proc-cell"><span class="pnum">02</span><span class="ptitle" data-i18n="p2t">ESTRATEGIA</span><span class="pdesc" data-i18n="p2d">Hoja de ruta de contenido, mix de plataformas, tono de voz. Documentado.</span></div>
+          <div class="proc-cell"><span class="pnum">03</span><span class="ptitle" data-i18n="p3t">EJECUCIÓN</span><span class="pdesc" data-i18n="p3d">Creación, programación, DMs, engagement. De principio a fin.</span></div>
+          <div class="proc-cell hl"><span class="pnum">04</span><span class="ptitle" data-i18n="p4t">OPTIMIZAR</span><span class="pdesc" data-i18n="p4d">Revisiones mensuales con datos. Eliminar lo que no funciona. Escalar lo que sí.</span></div>
+        </div>
+      </div>
+    </div>
+
     <!-- ══ P6: PLATFORMS ══ -->
-    <div class="panel" id="p6" role="region" aria-label="Plataformas de redes sociales" data-screen-label="07 Platforms">
+    <div class="panel" id="p6" role="region" aria-label="Plataformas de redes sociales" data-screen-label="08 Platforms">
       <div class="tz-left">
         <span class="stamp" data-i18n="pl-stamp">// plataformas</span>
         <h2 class="brutal" data-i18n="pl-h">CADA<br>PLATAFORMA.<br>UNA VOZ.</h2>
@@ -1081,14 +1343,14 @@ footer{
         </div>
       </div>
       <div class="tz-right">
-        <span class="ghost-num">07</span>
+        <span class="ghost-num">08</span>
         <span data-i18n="p6-deco" style="font-family:var(--fb);font-size:clamp(1.2rem,2vw,2.4rem);color:rgba(200,195,175,0.18);display:block;margin-top:12px;line-height:0.92;letter-spacing:0.03em;">EN TODOS<br>LADOS<br>A LA<br>VEZ.</span>
         <span data-i18n="p6-tag" style="font-family:var(--fm);font-size:0.33rem;letter-spacing:0.2em;color:rgba(140,180,110,0.38);display:block;margin-top:16px;">6 PLATAFORMAS · 1 VOZ</span>
       </div>
     </div>
 
     <!-- ══ P7: WHY ME ══ -->
-    <div class="panel" id="p7" role="region" aria-label="Por qué BrandKosmos" data-screen-label="08 Why Me">
+    <div class="panel" id="p7" role="region" aria-label="Por qué BrandKosmos" data-screen-label="09 Why Me">
       <picture>
         <source srcset="hugo.webp" type="image/webp"/>
         <img src="/hugo.webp" class="hugo-photo p7-ghost" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -1098,7 +1360,7 @@ footer{
           <span data-i18n="p7-mid" style="font-family:var(--fm);font-size:0.34rem;letter-spacing:0.22em;color:rgba(140,180,110,0.4);display:block;margin-bottom:8px;">// sin intermediarios</span>
           <span data-i18n="p7-talk" style="font-family:var(--fb);font-size:clamp(1.4rem,2.4vw,2.8rem);color:var(--c5);display:block;line-height:0.9;">HABLAS<br>CONMIGO.<br>SOLO<br>YO.</span>
         </div>
-        <span class="ghost-num">08</span>
+        <span class="ghost-num">09</span>
       </div>
       <div class="tz-r">
         <span class="stamp" data-i18n="wm-stamp">// por qué brandkosmos</span>
@@ -1114,7 +1376,7 @@ footer{
     </div>
 
     <!-- ══ P8: CONTACT ══ -->
-    <div class="panel" id="p8" role="region" aria-label="Contacto — BrandKosmos" data-screen-label="09 Contact">
+    <div class="panel" id="p8" role="region" aria-label="Contacto — BrandKosmos" data-screen-label="10 Contact">
       <div class="tz-full">
         <span class="stamp" data-i18n="co-stamp">// trabajemos juntos</span>
         <h2 class="brutal" style="font-size:clamp(3rem,7vw,7rem);display:block;margin-bottom:20px;" data-i18n="co-h">LISTO CUANDO<br>QUIERAS.</h2>
@@ -1146,9 +1408,11 @@ footer{
 </div>
 </main>
 
+<a class="fab" id="fab" href="https://wa.me/34623171921?text=Hola%20Hugo%2C%20he%20visto%20tu%20web%20y%20quiero%20hablar%20de%20mi%20negocio" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 8.4c.2 3.200 2.300 5.800 5.500 6.800l1.500-1.700-1.900-1.200-1 .9c-1-.5-1.800-1.400-2.300-2.400l.9-1-1.200-1.900Z" fill="currentColor"/></svg><span data-i18n="cta-wa">HABLEMOS POR WHATSAPP</span><span>→</span></a>
+
 <!-- PLATFORM DETAIL OVERLAY -->
 <div id="plat-overlay" class="plat-overlay" role="dialog" aria-modal="true" aria-label="Detalle de plataforma">
-  <button class="ov-back" onclick="closePlat()">← BACK TO PLATFORMS</button>
+  <button class="ov-back" onclick="closePlat()" data-i18n="ov-bp">← BACK TO PLATFORMS</button>
   <canvas id="plat-canvas"></canvas>
   <span class="ov-ghost-l" id="plat-ghost"></span>
   <div class="ov-body-r">
@@ -1160,14 +1424,14 @@ footer{
     <span class="ov-p" id="plat-p2"></span>
   </div>
   <div class="ov-nav">
-    <button class="ov-nav-btn" id="plat-prev" onclick="navPlat(-1)">← PREV</button>
-    <button class="ov-nav-btn" id="plat-next" onclick="navPlat(1)">NEXT →</button>
+    <button class="ov-nav-btn" id="plat-prev" onclick="navPlat(-1)" data-i18n="ov-pv">← PREV</button>
+    <button class="ov-nav-btn" id="plat-next" onclick="navPlat(1)" data-i18n="ov-nx">NEXT →</button>
   </div>
 </div>
 
 <!-- SERVICE DETAIL OVERLAY -->
 <div id="svc-overlay" class="svc-overlay" role="dialog" aria-modal="true" aria-label="Detalle de servicio">
-  <button class="ov-back" onclick="closeSvc()">← BACK TO SERVICES</button>
+  <button class="ov-back" onclick="closeSvc()" data-i18n="ov-bs">← BACK TO SERVICES</button>
   <div class="ov-body">
     <span class="ov-num" id="ov-num"></span>
     <span class="ov-title" id="ov-title"></span>
@@ -1178,8 +1442,8 @@ footer{
   <span class="ov-ghost" id="ov-ghost"></span>
   <canvas id="ov-canvas"></canvas>
   <div class="ov-nav">
-    <button class="ov-nav-btn" id="ov-prev" onclick="navSvc(-1)">← PREV</button>
-    <button class="ov-nav-btn" id="ov-next" onclick="navSvc(1)">NEXT →</button>
+    <button class="ov-nav-btn" id="ov-prev" onclick="navSvc(-1)" data-i18n="ov-pv">← PREV</button>
+    <button class="ov-nav-btn" id="ov-next" onclick="navSvc(1)" data-i18n="ov-nx">NEXT →</button>
   </div>
 </div>
 
@@ -1572,6 +1836,18 @@ if(!isMobile()){
     }),
   ];
 
+  // Portada nueva — orden: hero, webs, redes, resultados, sobre mí, servicios, proceso, plataformas, por qué, contacto
+  (function(){
+    const o=targets.slice();
+    const webs=makeTarget((nx,ny,nz)=>{
+      const c=Math.pow(Math.abs(nx),6)+Math.pow(Math.abs(ny),6)+Math.pow(Math.abs(nz),6);
+      const d=1.45/Math.pow(c,1/6);
+      return {x:nx*d*1.22, y:ny*d*0.8, z:nz*d*0.34};
+    });
+    targets.length=0;
+    targets.push(o[0],webs,o[4],o[5],o[1],o[2],o[3],o[6],o[7],o[8]);
+  })();
+
   // Working geometry
   const geo = BASE_GEO.clone();
   const currentPos = new Float32Array(targets[0]);
@@ -1673,9 +1949,9 @@ if(!isMobile()){
     // Mobile: full morph + rotation, no rope physics
     if(_mob){
       displayProgress += (scrollProgress - displayProgress) * 0.04;
-      const rawIdxM = displayProgress * 8;
+      const rawIdxM = displayProgress * 9;
       const fromIdxM = Math.floor(rawIdxM);
-      const toIdxM   = Math.min(fromIdxM+1, 8);
+      const toIdxM   = Math.min(fromIdxM+1, 9);
       const fracM    = easeInOut(rawIdxM - fromIdxM);
       const fromM = targets[fromIdxM], toM = targets[toIdxM];
       for(let i=0;i<vCount;i++){
@@ -1697,10 +1973,10 @@ if(!isMobile()){
     // Smooth scroll
     displayProgress += (scrollProgress - displayProgress) * 0.05;
 
-    const totalSections = 9;
-    const rawIdx = displayProgress * 8;
+    const totalSections = 10;
+    const rawIdx = displayProgress * 9;
     const fromIdx = Math.floor(rawIdx);
-    const toIdx   = Math.min(fromIdx+1, 8);
+    const toIdx   = Math.min(fromIdx+1, 9);
     const frac    = rawIdx - fromIdx;
     const smoothFrac = easeInOut(frac);
 
@@ -1794,23 +2070,24 @@ if(!isMobile()){
 const panels = [...document.querySelectorAll('.panel')];
 const dots   = [...document.querySelectorAll('.dot')];
 const LABELS = {
-  en:['01 — INTRO','02 — ABOUT','03 — SERVICES','04 — PROCESS','05 — CLIENTS','06 — RESULTS','07 — PLATFORMS','08 — WHY ME','09 — CONTACT'],
-  es:['01 — INTRO','02 — SOBRE MÍ','03 — SERVICIOS','04 — PROCESO','05 — CLIENTES','06 — RESULTADOS','07 — PLATAFORMAS','08 — POR QUÉ YO','09 — CONTACTO']
+  en:['01 — INTRO','02 — WEBSITES','03 — CLIENTS','04 — RESULTS','05 — ABOUT','06 — SERVICES','07 — PROCESS','08 — PLATFORMS','09 — WHY ME','10 — CONTACT'],
+  es:['01 — INTRO','02 — WEBS','03 — CLIENTES','04 — RESULTADOS','05 — SOBRE MÍ','06 — SERVICIOS','07 — PROCESO','08 — PLATAFORMAS','09 — POR QUÉ YO','10 — CONTACTO']
 };
-const COUNTS = ['01 / 09','02 / 09','03 / 09','04 / 09','05 / 09','06 / 09','07 / 09','08 / 09','09 / 09'];
+const COUNTS = ['01 / 10','02 / 10','03 / 10','04 / 10','05 / 10','06 / 10','07 / 10','08 / 10','09 / 10','10 / 10'];
 let curPnl=0;
 
 // Per-panel text zone offsets — controlled visual disorder
 const PANEL_OFFSETS = [
-  { top:'50%', rot:0    }, // 00 Hero   — LEFT
-  { top:'44%', rot:-0.3 }, // 01 About  — LEFT
-  { top:'56%', rot:0    }, // 02 Services — LEFT
-  { top:'47%', rot:0.3  }, // 03 Process  — RIGHT
-  { top:'54%', rot:-0.2 }, // 04 Clients  — LEFT
-  { top:'43%', rot:0    }, // 05 Results  — RIGHT
-  { top:'50%', rot:0.2  }, // 06 Platforms — LEFT
-  { top:'48%', rot:0    }, // 07 Why Me   — RIGHT
-  { top:'50%', rot:0    }, // 08 Contact  — FULL
+  { top:'50%', rot:0    }, // 00 Hero      — LEFT
+  { top:'50%', rot:0    }, // 01 Webs      — FULL
+  { top:'50%', rot:0    }, // 02 Clients   — FULL
+  { top:'43%', rot:0    }, // 03 Results   — RIGHT
+  { top:'44%', rot:-0.3 }, // 04 About     — LEFT
+  { top:'56%', rot:0    }, // 05 Services  — LEFT
+  { top:'47%', rot:0.3  }, // 06 Process   — RIGHT
+  { top:'50%', rot:0.2  }, // 07 Platforms — LEFT
+  { top:'48%', rot:0    }, // 08 Why Me    — RIGHT
+  { top:'50%', rot:0    }, // 09 Contact   — FULL
 ];
 
 function applyOffset(idx){
@@ -1833,6 +2110,9 @@ function setPanel(idx){
   document.getElementById('secLbl').textContent=(LABELS[lang]||LABELS.en)[idx];
   document.getElementById('secCnt').textContent=COUNTS[idx];
   applyOffset(idx);
+  document.body.classList.toggle('wk-on',panels[idx].classList.contains('wk'));
+  document.body.classList.toggle('p0-on',idx===0);
+  document.dispatchEvent(new CustomEvent('bk:panel',{detail:idx}));
 }
 
 // Init first panel
@@ -1844,7 +2124,7 @@ document.body.addEventListener('scroll',()=>{
   const h=drv.offsetHeight-document.body.clientHeight;
   const p=Math.max(0,Math.min(1,document.body.scrollTop/h));
   document.getElementById('prog').style.width=(p*100)+'%';
-  const idx=Math.min(8,Math.floor(p*9));
+  const idx=Math.min(panels.length-1,Math.floor(p*panels.length));
   setPanel(idx);
 },{passive:true});
 
@@ -1857,7 +2137,7 @@ document.querySelectorAll('a[href="#p8"]').forEach(a=>{
     } else {
       const drv=document.getElementById('drv');
       const h=drv.offsetHeight-document.body.clientHeight;
-      document.body.scrollTo({top:Math.round(h*8.5/9),behavior:'smooth'});
+      document.body.scrollTo({top:Math.round(h*9.5/10),behavior:'smooth'});
     }
   });
 });
@@ -1867,6 +2147,7 @@ document.querySelectorAll('a[href="#p8"]').forEach(a=>{
 ═══════════════════════════════════════ */
 const T={
   en:{
+    'nav-work':'WORK','cta-wa':'CHAT ON WHATSAPP','h-c1':'SEE THE WORK','h-st':'// work · websites and social','mq-l':'SOME OF THE BUSINESSES AND BRANDS','mq-more':'AND MORE','w-stamp':'// selected work · websites','w-h':'WEBSITES<br>UP AND RUNNING.','w-b':'A few websites I have built or run, for businesses that have nothing in common. Open them, see how they load on your phone and look them up on Google.','w-plus':'+ MORE IN PROGRESS','w-more':'SEE ALL THE WORK →','w-q':'AND<br>YOURS?','w-a':'Message me on WhatsApp and within 24 hours I will show you a demo, free and with no strings attached.','w-go':'GET YOUR DEMO →','w-t1':'PHOTO & VIDEO · MADRID','w-n1':'138 PAGES · ES / EN','w-t2':'REMOVALS · COLMENAR VIEJO','w-n2':'25 PAGES · WEEKLY BLOG','w-t3':'BATHROOM RENOVATION · GRIÑÓN','w-n3':'22 PAGES · LOCAL SEO','w-t4':'MUSIC & DANCE · MADRID','w-n4':'27 PAGES · EVENTS & BOOKINGS','w-t5':'AESTHETIC CLINIC · MADRID','w-n5':'31 PAGES · WEB, SOCIAL & ADS','rs-f':'FOLLOWERS','rs-cta':'I WANT THIS FOR MY BRAND →','rs-d1':'Burger restaurants in 7 cities. 2nd best burger at The Champions Burger Jaén 2026.','rs-d2':'Gelato, specialty coffee and brunch.','rs-d3':'Beauty clinic in Madrid, acne specialists.','rs-d4':'Best CEO Awards Gala. The Elite Gala.','ov-bp':'← BACK TO PLATFORMS','ov-bs':'← BACK TO SERVICES','ov-pv':'← PREV','ov-nx':'NEXT →',
     'nav-about':'ABOUT ME','nav-cta':"LET'S TALK",'c-tr':'EUROPE / GLOBAL<br><span style="color:var(--c3)">SOCIAL MEDIA DIRECTOR</span>',
     'h-stamp':'// social media management','h-h':'YOUR<br>BRAND<br>DESERVES<br>MORE.',
     'h-b':'Not just content — strategic brand presence. I build social media systems that position luxury and B2B brands where their high-value audiences actually pay attention.',
@@ -1914,6 +2195,7 @@ const T={
     'p7-mid':'// no middlemen','p7-talk':'YOU<br>TALK<br>TO ME.<br>ONLY.'
   },
   es:{
+    'nav-work':'TRABAJOS','cta-wa':'HABLEMOS POR WHATSAPP','h-c1':'VER TRABAJOS','h-st':'// trabajos · webs y redes','mq-l':'ALGUNOS DE LOS NEGOCIOS Y MARCAS','mq-more':'Y MÁS','w-stamp':'// trabajos seleccionados · webs','w-h':'WEBS<br>EN MARCHA.','w-b':'Algunos ejemplos de webs que he hecho o que llevo, para negocios que no se parecen en nada entre sí. Entra, mira cómo cargan en el móvil y búscalas en Google.','w-plus':'+ MÁS EN CURSO','w-more':'VER TODOS LOS TRABAJOS →','w-q':'¿Y LA<br>TUYA?','w-a':'Escríbeme por WhatsApp y en 24 horas te enseño una demo, gratis y sin compromiso.','w-go':'PIDE TU DEMO →','w-t1':'FOTOGRAFÍA Y VÍDEO · MADRID','w-n1':'138 PÁGINAS · ES / EN','w-t2':'MUDANZAS · COLMENAR VIEJO','w-n2':'25 PÁGINAS · BLOG SEMANAL','w-t3':'REFORMAS DE BAÑO · GRIÑÓN','w-n3':'22 PÁGINAS · SEO LOCAL','w-t4':'MÚSICA Y DANZA · MADRID','w-n4':'27 PÁGINAS · AGENDA Y RESERVAS','w-t5':'CLÍNICA ESTÉTICA · MADRID','w-n5':'31 PÁGINAS · WEB, REDES Y ANUNCIOS','rs-f':'SEGUIDORES','rs-cta':'QUIERO ESTO PARA MI MARCA →','rs-d1':'Hamburguesería en 7 ciudades. 2.ª mejor burger en The Champions Burger Jaén 2026.','rs-d2':'Gelato, café de especialidad y brunch.','rs-d3':'Centro de estética en Madrid, especialistas en acné.','rs-d4':'Best CEO Awards Gala. The Elite Gala.','ov-bp':'← VOLVER A PLATAFORMAS','ov-bs':'← VOLVER A SERVICIOS','ov-pv':'← ANTERIOR','ov-nx':'SIGUIENTE →',
     'nav-about':'SOBRE MÍ','nav-cta':'HABLEMOS','c-tr':'ESPAÑA / EUROPA<br><span style="color:var(--c3)">SOCIAL MEDIA DIRECTOR</span>',
     'h-stamp':'// gestión de redes sociales','h-h':'TU<br>MARCA<br>MERECE<br>MÁS.',
     'h-b':'No solo contenido — presencia estratégica de marca. Construyo sistemas de social media que posicionan marcas de lujo y B2B donde su audiencia de alto valor realmente presta atención.',
@@ -2442,6 +2724,170 @@ function handleForm(e){
       },3000);
     });
 }
+</script>
+<script id="portada-js">
+/* ══ PORTADA: escaparate del hero, vídeos de webs, Instagram en directo, contadores, CTA ══ */
+(function(){
+  const SEG=4.4; // segundos de cada web dentro del vídeo del hero
+  const REEL=[
+    ['lupu.agency','LUPU AGENCY','w-t1','w-n1'],
+    ['mudanzacolmenar.es','MUDANZA COLMENAR','w-t2','w-n2'],
+    ['cimaproyectosysoluciones.com','CIMA PROYECTOS','w-t3','w-n3'],
+    ['terrataranta.com','TERRA TARANTA','w-t4','w-n4'],
+    ['martagrazia.com','MARTA GRAZIA','w-t5','w-n5']
+  ];
+  const IG=[['xpecado.oficial','@XPECADO.OFICIAL'],['cora.gelato','@CORA.GELATO'],['esteticaburgos_','@ESTETICABURGOS_'],['bestceoawards','@BESTCEOAWARDS']];
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const tr=k=>(T[lang]&&T[lang][k])||'';
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fab=$('#fab'), hv=$('#heroVid');
+
+  /* ── Hero: pie del vídeo sincronizado con la web que se está viendo ── */
+  let seg=-1;
+  function cap(force){
+    if(!hv)return;
+    const i=Math.min(REEL.length-1,Math.floor((hv.currentTime||0)/SEG));
+    if(i===seg&&!force)return;
+    seg=i;const r=REEL[i];
+    $('#bwUrl').textContent=r[0];
+    $('#bwI').textContent=String(i+1).padStart(2,'0')+' / 0'+REEL.length;
+    $('#bwN').textContent=r[1];
+    $('#bwT').innerHTML=tr(r[2]);
+    $('#bwM').innerHTML=tr(r[3]);
+  }
+  if(hv)hv.addEventListener('timeupdate',()=>cap(false));
+
+  /* ── Instagram: perfiles incrustados con el embed oficial (se cargan tarde, no frenan la página) ── */
+  function igFrame(user){
+    const f=document.createElement('iframe');
+    f.src='https://www.instagram.com/'+user+'/embed/';
+    f.title='Instagram @'+user;
+    f.setAttribute('scrolling','no');f.setAttribute('frameborder','0');f.setAttribute('loading','lazy');
+    return f;
+  }
+  // móvil del hero: va pasando por las cuentas
+  const hs=$('#heroIg'), ht=$('#heroIgTag'), hf=[];let hi=-1;
+  function fit(){
+    if(hs)hs.style.setProperty('--s',(hs.clientWidth/320).toFixed(4));
+    $$('.rs-emb').forEach(el=>el.style.setProperty('--s',(el.clientWidth/400).toFixed(4)));
+  }
+  function showIg(i){
+    if(!hs)return;
+    const on=()=>{hf.forEach((f,j)=>f&&f.classList.toggle('on',j===i));ht.textContent=IG[i][1];hi=i;};
+    if(hf[i]){on();return;}
+    const f=igFrame(IG[i][0]);f.tabIndex=-1;hf[i]=f;
+    f.addEventListener('load',()=>setTimeout(on,350),{once:true});
+    hs.appendChild(f);
+  }
+  function startIg(){
+    fit();showIg(0);
+    if(reduce)return;
+    setInterval(()=>{
+      if(document.hidden)return;
+      if(!isMobile()&&typeof curPnl!=='undefined'&&curPnl!==0)return;
+      showIg((hi+1)%IG.length);
+    },5200);
+  }
+  addEventListener('resize',fit);
+  // panel de redes: los cuatro perfiles, solo cuando se llega a él
+  let igDone=false;
+  function loadRedes(){
+    if(igDone)return;igDone=true;fit();
+    $$('.rs-emb').forEach((el,k)=>setTimeout(()=>{
+      const f=igFrame(el.dataset.ig);
+      f.addEventListener('load',()=>el.classList.add('ok'),{once:true});
+      el.appendChild(f);
+    },k*180));
+  }
+
+  /* ── Contadores de seguidores ── */
+  const fmt=(el,v)=>{
+    if(el.dataset.fmt==='mil')return v.toFixed(1).replace('.',lang==='en'?'.':',')+(lang==='en'?'K':' MIL');
+    return Math.round(v).toLocaleString(lang==='en'?'en-US':'de-DE');
+  };
+  let counted=false;
+  function nums(){$$('.rs-num[data-to]').forEach(el=>{el.textContent=fmt(el,parseFloat(el.dataset.to));});}
+  function count(){
+    if(counted)return;counted=true;
+    if(reduce){nums();return;}
+    $$('.rs-num[data-to]').forEach((el,k)=>{
+      const to=parseFloat(el.dataset.to),d=1400,t0=performance.now()+k*140;
+      (function f(n){
+        const q=Math.max(0,Math.min(1,(n-t0)/d));
+        el.textContent=fmt(el,to*(1-Math.pow(1-q,3)));
+        if(q<1)requestAnimationFrame(f);
+      })(performance.now());
+    });
+  }
+
+  /* ── Webs: cada tarjeta reproduce su web en vídeo mientras el panel está a la vista ── */
+  function playWebs(on){
+    $$('.wk-vid').forEach((v,k)=>{
+      if(!on){v.pause();return;}
+      if(!v.dataset.ok){
+        v.dataset.ok='1';
+        v.querySelectorAll('source[data-src]').forEach(s=>{s.src=s.dataset.src;});
+        v.load();
+        v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
+      }
+      setTimeout(()=>{v.play().catch(()=>{});},reduce?0:k*380);
+    });
+  }
+
+  /* ── Qué se activa en cada panel ── */
+  function onPanel(idx){
+    const el=panels[idx];
+    if(hv){if(idx===0)hv.play().catch(()=>{});else hv.pause();}
+    playWebs(el.id==='pw');
+    if(el.id==='p4'){loadRedes();count();}
+  }
+  document.addEventListener('bk:panel',e=>{if(!isMobile())onPanel(e.detail);});
+
+  // móvil: mismo comportamiento, según lo que entra en pantalla
+  if('IntersectionObserver' in window){
+    let v0=true,v8=false;
+    const io=new IntersectionObserver(es=>{
+      if(!isMobile())return;
+      es.forEach(e=>{
+        const id=e.target.id,on=e.isIntersecting;
+        if(id==='pw')playWebs(on);
+        if(id==='p4'&&on){loadRedes();count();}
+        if(id==='p0'){v0=on;if(hv){if(on)hv.play().catch(()=>{});else hv.pause();}}
+        if(id==='p8')v8=on;
+      });
+      if(fab)fab.classList.toggle('show',!v0&&!v8);
+    },{threshold:0.12});
+    ['p0','pw','p4','p8'].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});
+  }
+
+  /* ── Saltos desde el hero a webs (1) o redes (2) ── */
+  $$('[data-goto]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      const i=parseInt(a.dataset.goto,10);
+      if(isMobile()){panels[i].scrollIntoView({behavior:'smooth',block:'start'});}
+      else{
+        const drv=document.getElementById('drv');
+        const h=drv.offsetHeight-document.body.clientHeight;
+        document.body.scrollTo({top:Math.round(h*(i+0.5)/panels.length),behavior:'smooth'});
+      }
+    });
+  });
+
+  /* ── Idioma: lo nuevo también cambia al pulsar EN / ES ── */
+  const _setLang=window.setLang;
+  window.setLang=function(l){
+    _setLang(l);
+    document.documentElement.lang=l;
+    cap(true);
+    if(counted)nums();
+  };
+  document.documentElement.lang=lang;
+  cap(true);
+  if(typeof curPnl==='undefined'||curPnl===0)document.body.classList.add('p0-on');
+  if(document.readyState==='complete')setTimeout(startIg,900);
+  else addEventListener('load',()=>setTimeout(startIg,900));
+})();
 </script>
 </body>
 </html>
