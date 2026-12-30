@@ -879,10 +879,9 @@ body.wk-on #three-canvas{opacity:.12;}
 .bw-m{color:var(--accent-a);}
 .ph{position:absolute;right:-18px;bottom:-20px;width:var(--phw);background:#040704;border:1px solid rgba(240,236,224,.34);border-radius:18px;padding:7px 6px 6px;box-shadow:0 22px 60px rgba(0,0,0,.7);text-decoration:none;z-index:3;cursor:none;transition:transform .25s,border-color .25s;}
 .ph:hover{transform:translateY(-3px);border-color:var(--accent-a);}
-.ph-screen{display:block;position:relative;width:100%;height:calc(var(--s,.45) * 428px);overflow:hidden;border-radius:12px;background:var(--c1);}
-.ph-screen::before{content:"INSTAGRAM";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.42rem;font-weight:700;letter-spacing:.2em;color:var(--c3);}
-.ph-screen iframe{position:absolute;left:0;top:0;width:320px;max-width:none;height:428px;border:0;background:#fff;transform:scale(var(--s,.45));transform-origin:0 0;opacity:0;transition:opacity .7s ease;pointer-events:none;}
-.ph-screen iframe.on{opacity:1;}
+.ph-screen{display:block;position:relative;width:100%;aspect-ratio:640/700;overflow:hidden;border-radius:12px;background:#fff;}
+.ph-screen img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;opacity:0;transition:opacity .7s ease;}
+.ph-screen img.on{opacity:1;}
 .ph-tag{display:block;text-align:center;font-family:var(--fm);font-size:.42rem;font-weight:700;letter-spacing:.08em;color:var(--c5);padding-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
 /* Lista de clientes en movimiento */
@@ -923,17 +922,16 @@ body.wk-on #three-canvas{opacity:.12;}
 .wk-a{font-size:clamp(.68rem,.82vw,.8rem);font-weight:500;line-height:1.5;color:rgba(240,237,225,.9);}
 .wk-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--fb);font-size:1rem;letter-spacing:.12em;color:var(--c0);background:var(--c7);padding:7px 12px;}
 
-/* Redes: cada tarjeta es el perfil real, servido por Instagram */
+/* Redes: cada tarjeta entera es un enlace al perfil; la imagen es una captura del perfil */
 .rs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px);}
-.rs-card{display:flex;flex-direction:column;background:rgba(11,18,13,.92);border:1px solid rgba(150,170,130,.16);border-top:3px solid var(--green-l);}
-.rs-emb{position:relative;height:clamp(140px,31vh,360px);overflow:hidden;background:var(--c1);}
-.rs-emb::before{content:"INSTAGRAM";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.46rem;font-weight:700;letter-spacing:.22em;color:var(--c3);}
-.rs-emb iframe{position:absolute;left:0;top:0;width:400px;max-width:none;height:560px;border:0;background:#fff;transform:scale(var(--s,.65));transform-origin:0 0;opacity:0;transition:opacity .7s ease;}
-.rs-emb.ok iframe{opacity:1;}
+.rs-card{display:flex;flex-direction:column;background:rgba(11,18,13,.92);border:1px solid rgba(150,170,130,.16);border-top:3px solid var(--green-l);text-decoration:none;cursor:none;}
+.rs-emb{display:block;position:relative;height:clamp(140px,31vh,360px);overflow:hidden;background:#fff;}
+.rs-emb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s cubic-bezier(.2,.7,.2,1);}
+.rs-card:hover .rs-emb img{transform:scale(1.03);}
 .rs-info{display:flex;flex-direction:column;padding:10px 12px 12px;}
 .rs-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
-.rs-ig{font-family:var(--fm);font-size:.44rem;font-weight:700;letter-spacing:.16em;color:var(--accent-a);white-space:nowrap;text-decoration:none;cursor:none;}
-.rs-card .cli-name{font-size:clamp(.95rem,1.3vw,1.35rem);margin-top:6px;text-decoration:none;cursor:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rs-ig{font-family:var(--fm);font-size:.44rem;font-weight:700;letter-spacing:.16em;color:var(--accent-a);white-space:nowrap;}
+.rs-card .cli-name{font-size:clamp(.95rem,1.3vw,1.35rem);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .rs-row{display:flex;align-items:baseline;gap:8px;margin-top:2px;}
 .rs-num{font-family:var(--fb);font-size:clamp(1.5rem,2.5vw,2.8rem);line-height:1;color:var(--c7);font-variant-numeric:tabular-nums;}
 .rs-lbl{font-family:var(--fm);font-size:.44rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-a);}
@@ -956,7 +954,7 @@ body.wk-on #three-canvas{opacity:.12;}
 }
 @media (max-width:900px){
   .h-cta{justify-content:center;margin-top:20px;}
-  .h-btn,.wk-card,.rs-ig,.wk-more,.bw,.ph,.rs-card .cli-name{cursor:auto;}
+  .h-btn,.wk-card,.rs-card,.wk-more,.bw,.ph{cursor:auto;}
   .h-show{position:relative;right:auto;top:auto;transform:none;width:100%;gap:10px;align-items:stretch;}
   .h-show-l{font-size:.5rem;}
   .h-stage{--phw:112px;margin-bottom:22px;}
@@ -979,7 +977,7 @@ body.wk-on #three-canvas{opacity:.12;}
   .wk-tag,.wk-num,.rs-ig,.rs-lbl,.wk-plus{font-size:.5rem;}
   .wk-cta{text-align:center;align-items:center;}
   .wk-go{align-self:center;}
-  .rs-emb{height:300px;}
+  .rs-emb{height:auto;aspect-ratio:640/615;}
   .rs-num{font-size:2.2rem;}
   .rs-card .cli-name{font-size:1.2rem;}
   .rs-desc{font-size:.76rem;}
@@ -1120,7 +1118,7 @@ body.wk-on #three-canvas{opacity:.12;}
             <span class="bw-cap"><span class="bw-i" id="bwI">01 / 05</span><span class="bw-n" id="bwN">LUPU AGENCY</span><span class="bw-t" id="bwT">FOTOGRAFÍA Y VÍDEO · MADRID</span><span class="bw-m" id="bwM">138 PÁGINAS · ES / EN</span></span>
           </a>
           <a class="ph" href="#p4" data-goto="2" aria-label="Ver las redes">
-            <span class="ph-screen" id="heroIg"></span>
+            <span class="ph-screen" id="heroIg"><img class="on" src="/casos/ig/xpecado-oficial.webp" alt="Instagram de @xpecado.oficial" data-h="@XPECADO.OFICIAL" width="640" height="615" decoding="async"><img loading="lazy" src="/casos/ig/cora-gelato.webp" alt="Instagram de @cora.gelato" data-h="@CORA.GELATO" width="640" height="615" decoding="async"><img loading="lazy" src="/casos/ig/esteticaburgos.webp" alt="Instagram de @esteticaburgos_" data-h="@ESTETICABURGOS_" width="640" height="615" decoding="async"><img loading="lazy" src="/casos/ig/bestceoawards.webp" alt="Instagram de @bestceoawards" data-h="@BESTCEOAWARDS" width="640" height="615" decoding="async"></span>
             <span class="ph-tag" id="heroIgTag">@XPECADO.OFICIAL</span>
           </a>
         </div>
@@ -1199,42 +1197,42 @@ body.wk-on #three-canvas{opacity:.12;}
           </div>
         </div>
         <div class="rs-grid">
-          <div class="rs-card">
-            <div class="rs-emb" data-ig="xpecado.oficial"></div>
-            <div class="rs-info">
-              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t1">GASTRONOMÍA</span><a class="rs-ig" href="https://www.instagram.com/xpecado.oficial/" target="_blank" rel="noopener">INSTAGRAM ↗</a></span>
-              <a href="https://www.instagram.com/xpecado.oficial/" target="_blank" rel="noopener" class="cli-name">@XPECADO.OFICIAL</a>
+          <a class="rs-card" href="https://www.instagram.com/xpecado.oficial/" target="_blank" rel="noopener" aria-label="Ver @XPECADO.OFICIAL en Instagram">
+            <span class="rs-emb"><img src="/casos/ig/xpecado-oficial.webp" alt="Perfil de Instagram de @XPECADO.OFICIAL: últimas publicaciones" width="640" height="615" loading="lazy" decoding="async"></span>
+            <span class="rs-info">
+              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t1">GASTRONOMÍA</span><span class="rs-ig">INSTAGRAM ↗</span></span>
+              <span class="cli-name">@XPECADO.OFICIAL</span>
               <span class="rs-row"><span class="rs-num" data-to="42.3" data-fmt="mil">42,3 MIL</span><span class="rs-lbl" data-i18n="rs-f">SEGUIDORES</span></span>
               <span class="rs-desc" data-i18n="rs-d1">Hamburguesería en 7 ciudades. 2.ª mejor burger en The Champions Burger Jaén 2026.</span>
-            </div>
-          </div>
-          <div class="rs-card">
-            <div class="rs-emb" data-ig="cora.gelato"></div>
-            <div class="rs-info">
-              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t2">HELADERÍA</span><a class="rs-ig" href="https://www.instagram.com/cora.gelato/" target="_blank" rel="noopener">INSTAGRAM ↗</a></span>
-              <a href="https://www.instagram.com/cora.gelato/" target="_blank" rel="noopener" class="cli-name">@CORA.GELATO</a>
+            </span>
+          </a>
+          <a class="rs-card" href="https://www.instagram.com/cora.gelato/" target="_blank" rel="noopener" aria-label="Ver @CORA.GELATO en Instagram">
+            <span class="rs-emb"><img src="/casos/ig/cora-gelato.webp" alt="Perfil de Instagram de @CORA.GELATO: últimas publicaciones" width="640" height="615" loading="lazy" decoding="async"></span>
+            <span class="rs-info">
+              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t2">HELADERÍA</span><span class="rs-ig">INSTAGRAM ↗</span></span>
+              <span class="cli-name">@CORA.GELATO</span>
               <span class="rs-row"><span class="rs-num" data-to="14.9" data-fmt="mil">14,9 MIL</span><span class="rs-lbl" data-i18n="rs-f">SEGUIDORES</span></span>
               <span class="rs-desc" data-i18n="rs-d2">Gelato, café de especialidad y brunch.</span>
-            </div>
-          </div>
-          <div class="rs-card">
-            <div class="rs-emb" data-ig="esteticaburgos_"></div>
-            <div class="rs-info">
-              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t3">ESTÉTICA</span><a class="rs-ig" href="https://www.instagram.com/esteticaburgos_/" target="_blank" rel="noopener">INSTAGRAM ↗</a></span>
-              <a href="https://www.instagram.com/esteticaburgos_/" target="_blank" rel="noopener" class="cli-name">@ESTETICABURGOS_</a>
+            </span>
+          </a>
+          <a class="rs-card" href="https://www.instagram.com/esteticaburgos_/" target="_blank" rel="noopener" aria-label="Ver @ESTETICABURGOS_ en Instagram">
+            <span class="rs-emb"><img src="/casos/ig/esteticaburgos.webp" alt="Perfil de Instagram de @ESTETICABURGOS_: últimas publicaciones" width="640" height="615" loading="lazy" decoding="async"></span>
+            <span class="rs-info">
+              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t3">ESTÉTICA</span><span class="rs-ig">INSTAGRAM ↗</span></span>
+              <span class="cli-name">@ESTETICABURGOS_</span>
               <span class="rs-row"><span class="rs-num" data-to="11.1" data-fmt="mil">11,1 MIL</span><span class="rs-lbl" data-i18n="rs-f">SEGUIDORES</span></span>
               <span class="rs-desc" data-i18n="rs-d3">Centro de estética en Madrid, especialistas en acné.</span>
-            </div>
-          </div>
-          <div class="rs-card">
-            <div class="rs-emb" data-ig="bestceoawards"></div>
-            <div class="rs-info">
-              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t4">EVENTOS DE LUJO</span><a class="rs-ig" href="https://www.instagram.com/bestceoawards/" target="_blank" rel="noopener">INSTAGRAM ↗</a></span>
-              <a href="https://www.instagram.com/bestceoawards/" target="_blank" rel="noopener" class="cli-name">@BESTCEOAWARDS</a>
+            </span>
+          </a>
+          <a class="rs-card" href="https://www.instagram.com/bestceoawards/" target="_blank" rel="noopener" aria-label="Ver @BESTCEOAWARDS en Instagram">
+            <span class="rs-emb"><img src="/casos/ig/bestceoawards.webp" alt="Perfil de Instagram de @BESTCEOAWARDS: últimas publicaciones" width="640" height="615" loading="lazy" decoding="async"></span>
+            <span class="rs-info">
+              <span class="rs-top"><span class="cli-tag" data-i18n="cl-t4">EVENTOS DE LUJO</span><span class="rs-ig">INSTAGRAM ↗</span></span>
+              <span class="cli-name">@BESTCEOAWARDS</span>
               <span class="rs-row"><span class="rs-num" data-to="3742" data-fmt="int">3.742</span><span class="rs-lbl" data-i18n="rs-f">SEGUIDORES</span></span>
               <span class="rs-desc" data-i18n="rs-d4">Best CEO Awards Gala. The Elite Gala.</span>
-            </div>
-          </div>
+            </span>
+          </a>
         </div>
       </div>
     </div>
@@ -2722,7 +2720,7 @@ function handleForm(e){
 }
 </script>
 <script id="portada-js">
-/* ══ PORTADA: escaparate del hero, vídeos de webs, Instagram en directo, contadores, CTA ══ */
+/* ══ PORTADA: escaparate del hero, vídeos de webs, contadores, CTA ══ */
 (function(){
   const SEG=4.4; // segundos de cada web dentro del vídeo del hero
   const REEL=[
@@ -2732,7 +2730,6 @@ function handleForm(e){
     ['terrataranta.com','TERRA TARANTA','w-t4','w-n4'],
     ['martagrazia.com','MARTA GRAZIA','w-t5','w-n5']
   ];
-  const IG=[['xpecado.oficial','@XPECADO.OFICIAL'],['cora.gelato','@CORA.GELATO'],['esteticaburgos_','@ESTETICABURGOS_'],['bestceoawards','@BESTCEOAWARDS']];
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const tr=k=>(T[lang]&&T[lang][k])||'';
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2753,47 +2750,21 @@ function handleForm(e){
   }
   if(hv)hv.addEventListener('timeupdate',()=>cap(false));
 
-  /* ── Instagram: perfiles incrustados con el embed oficial (se cargan tarde, no frenan la página) ── */
-  function igFrame(user){
-    const f=document.createElement('iframe');
-    f.src='https://www.instagram.com/'+user+'/embed/';
-    f.title='Instagram @'+user;
-    f.setAttribute('scrolling','no');f.setAttribute('frameborder','0');f.setAttribute('loading','lazy');
-    return f;
-  }
-  // móvil del hero: va pasando por las cuentas
-  const hs=$('#heroIg'), ht=$('#heroIgTag'), hf=[];let hi=-1;
-  function fit(){
-    if(hs)hs.style.setProperty('--s',(hs.clientWidth/320).toFixed(4));
-    $$('.rs-emb').forEach(el=>el.style.setProperty('--s',(el.clientWidth/400).toFixed(4)));
-  }
+  /* ── Instagram: el móvil del hero va pasando por las cuentas (imágenes, sin cargar nada de fuera) ── */
+  const hs=$('#heroIg'), ht=$('#heroIgTag');
+  const hf=hs?[...hs.querySelectorAll('img')]:[];let hi=0;
   function showIg(i){
-    if(!hs)return;
-    const on=()=>{hf.forEach((f,j)=>f&&f.classList.toggle('on',j===i));ht.textContent=IG[i][1];hi=i;};
-    if(hf[i]){on();return;}
-    const f=igFrame(IG[i][0]);f.tabIndex=-1;hf[i]=f;
-    f.addEventListener('load',()=>setTimeout(on,350),{once:true});
-    hs.appendChild(f);
+    hf.forEach((f,j)=>f.classList.toggle('on',j===i));
+    if(ht)ht.textContent=hf[i].dataset.h;
+    hi=i;
   }
   function startIg(){
-    fit();showIg(0);
-    if(reduce)return;
+    if(!hf.length||reduce)return;
     setInterval(()=>{
       if(document.hidden)return;
       if(!isMobile()&&typeof curPnl!=='undefined'&&curPnl!==0)return;
-      showIg((hi+1)%IG.length);
-    },5200);
-  }
-  addEventListener('resize',fit);
-  // panel de redes: los cuatro perfiles, solo cuando se llega a él
-  let igDone=false;
-  function loadRedes(){
-    if(igDone)return;igDone=true;fit();
-    $$('.rs-emb').forEach((el,k)=>setTimeout(()=>{
-      const f=igFrame(el.dataset.ig);
-      f.addEventListener('load',()=>el.classList.add('ok'),{once:true});
-      el.appendChild(f);
-    },k*180));
+      showIg((hi+1)%hf.length);
+    },3600);
   }
 
   /* ── Contadores de seguidores ── */
@@ -2835,7 +2806,7 @@ function handleForm(e){
     const el=panels[idx];
     if(hv){if(idx===0)hv.play().catch(()=>{});else hv.pause();}
     playWebs(el.id==='pw');
-    if(el.id==='p4'){loadRedes();count();}
+    if(el.id==='p4')count();
   }
   document.addEventListener('bk:panel',e=>{if(!isMobile())onPanel(e.detail);});
 
@@ -2847,7 +2818,7 @@ function handleForm(e){
       es.forEach(e=>{
         const id=e.target.id,on=e.isIntersecting;
         if(id==='pw')playWebs(on);
-        if(id==='p4'&&on){loadRedes();count();}
+        if(id==='p4'&&on)count();
         if(id==='p0'){v0=on;if(hv){if(on)hv.play().catch(()=>{});else hv.pause();}}
         if(id==='p8')v8=on;
       });
